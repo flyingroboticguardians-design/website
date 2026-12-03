@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flying Robotic Guardians | FIRST LEGO League • FRG Ebern</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg-dark: #060911;
+            --card-bg: rgba(13, 19, 33, 0.88);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .bg-engineering {
+            background-image:
+                linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+        .glass-panel {
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+        }
+        .top-highlight {
+            position: relative;
+        }
+        .top-highlight::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 10%; right: 10%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.65), transparent);
+        }
+
+        .fly-in-left {
+            opacity: 0;
+            transform: translateX(-85px) scale(0.97);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform, opacity;
+        }
+        .fly-in-left.is-visible {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+        }
+
+        .stack-card {
+            position: sticky;
+            transition: transform 0.35s ease;
+        }
+    </style>
+</head>
+<body class="bg-engineering antialiased selection:bg-sky-500 selection:text-slate-950">
+
+    <div id="scroll-progress" class="fixed top-0 left-0 h-[2px] bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-500 z-[60] w-0"></div>
+
+    <header class="fixed w-full top-0 z-50 bg-[#060911]/85 backdrop-blur-xl border-b border-slate-800/70">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-3.5 group">
+                <div class="leading-none">
+                    <span class="font-display font-bold text-base sm:text-lg tracking-wide text-white block">
+                        FLYING ROBOTIC <span class="text-sky-400">GUARDIANS</span>
+                    </span>
+                    <span class="font-mono-tech text-[10px] text-slate-400 tracking-widest uppercase">Ebern • Gymnasiumstraße 4</span>
+                </div>
+
+                <!-- Logo-Box direkt neben dem Namen:
+                     <img src="assets/logo.png" alt="Logo Flying Robotic Guardians" class="w-full h-full object-contain p-1" />
+                -->
+                <div class="w-10 h-10 rounded-lg bg-slate-900 border border-sky-400/40 flex items-center justify-center font-display font-bold text-sky-400 text-xs tracking-wider shadow-lg shadow-sky-500/10 group-hover:border-sky-400 transition overflow-hidden shrink-0">
+                    FRG
+                </div>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-7 text-xs font-medium uppercase tracking-wider text-slate-400">
+                <a href="#spielfeld" class="hover:text-white transition">Spielfeld</a>
+                <a href="#galerie" class="hover:text-white transition">Roboter &amp; Missionen</a>
+                <a href="#disziplinen" class="hover:text-white transition">FLL-Kategorien</a>
+                <a href="#sponsoren" class="hover:text-white transition">Sponsoren</a>
+                <a href="#kontakt" class="hover:text-white transition">Kontakt</a>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero ohne die Leiste mit dem blinkenden blauen Punkt -->
+    <section class="relative min-h-[88vh] flex items-center pt-28 pb-16 overflow-hidden">
+        <div class="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-sky-500/10 rounded-full blur-[130px] pointer-events-none"></div>
+        <div class="max-w-6xl mx-auto px-6 relative z-10 w-full">
+            <div class="max-w-3xl">
+                <h1 class="text-5xl sm:text-6xl md:text-7xl font-bold text-white tracking-tight leading-[1.06]">
+                    Präzision auf dem Spielfeld. <br />
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-200 to-indigo-400">
+                        Ideen, die bewegen.
+                    </span>
+                </h1>
+                <p class="mt-6 text-lg md:text-xl text-slate-400 leading-relaxed max-w-2xl font-light">
+                    Wir sind die <strong class="text-white font-medium">Flying Robotic Guardians</strong> vom Friedrich-Rückert-Gymnasium in der <strong class="text-white font-medium">Gymnasiumstraße 4, 96106 Ebern</strong>. Gemeinsam entwickeln wir autonome Roboter, meistern anspruchsvolle Spielfeld-Missionen und arbeiten an unserem Forschungsauftrag.
+                </p>
+                <div class="mt-9 flex flex-wrap gap-4">
+                    <a href="#spielfeld" class="px-7 py-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition shadow-lg shadow-sky-500/20">
+                        Spielfeld &amp; Aufgaben ↓
+                    </a>
+                    <a href="#sponsoren" class="px-7 py-3.5 rounded-xl glass-panel hover:border-sky-400/50 text-white font-semibold text-sm transition">
+                        Sponsoring-Anfragen
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="spielfeld" class="py-24 border-t border-slate-800/70 bg-[#080c16]">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="max-w-3xl mb-14 fly-in-left">
+                <span class="font-mono-tech text-xs text-sky-400 uppercase tracking-widest">// 01. DAS FLL-SPIELFELD ERKLÄRT</span>
+                <h2 class="text-3xl md:text-5xl font-bold text-white mt-3">
+                    Aufbau, Missionen und unsere Strategie auf dem Tisch
+                </h2>
+                <p class="text-slate-400 mt-4 text-lg leading-relaxed">
+                    Beim Robot-Game tritt unser Roboter auf einem Spielfeld mit einer bedruckten Matte und zahlreichen beweglichen LEGO-Modellen (den Aufgaben) an, welche er lösen muss.
+                  
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass-panel top-highlight rounded-2xl p-7 fly-in-left">
+                    <div class="font-mono-tech text-xs text-sky-400 mb-2">Der SPIELTISCH </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Start, Umbauten &amp; Autonomie</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Die Matte besitzt Linien und zwei <strong class="text-slate-200">Home-Zonen</strong>. Dort starten wir den Roboter, tauschen Aufsätze, legen Missionsobjekte bereit oder nehmen den Roboter nach einer Fahrt wieder auf. Auf dem Feld selbst darf niemand eingreifen – alles läuft autonom.
+                    </p>
+                </div>
+
+                <div class="glass-panel top-highlight rounded-2xl p-7 fly-in-left" style="transition-delay: 100ms;">
+                    <div class="font-mono-tech text-xs text-cyan-400 mb-2">MISSIONEN &amp; MECHANIK</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Ziele &amp; Punkte</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Über das Feld verteilt stehen feste und bewegliche LEGO-Missionen: Klappen öffnen, Hebel betätigen, Elemente transportieren oder Mechanismen auslösen. Jede Aufgabe hat eigene Regeln – oft gibt es Teil- und Maximalpunkte je nach (ggf. gelöster) Endposition.
+                    </p>
+                </div>
+
+                <div class="glass-panel top-highlight rounded-2xl p-7 fly-in-left" style="transition-delay: 200ms;">
+                    <div class="font-mono-tech text-xs text-indigo-400 mb-2">150 SEKUNDEN &amp; RUNS</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Zeitmanagement &amp; Sensorik</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Ein Match dauert <strong class="text-slate-200">2,5 Minuten</strong>. Wir teilen das Match in mehrere strukturierte <strong class="text-slate-200">Runs</strong> auf: Sensoren erkennen Linien und Winkel, damit der Roboter auch nach mehreren Fahrten zielgenau an den Missionen ankommt.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="galerie" class="py-24 border-t border-slate-800/70">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 fly-in-left">
+                <div>
+                    <span class="font-mono-tech text-xs text-sky-400 uppercase tracking-widest">// 02. ROBOTER &amp; MISSIONEN</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mt-3">
+                        Bilder von Roboter &amp; Missionen
+                    </h2>
+                </div>
+                <p class="text-xs font-mono-tech text-slate-400">
+                    
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass-panel top-highlight rounded-2xl overflow-hidden fly-in-left">
+                    <div class="aspect-video bg-slate-900/90 border-b border-slate-800 flex flex-col items-center justify-center p-6 text-center">
+                        <!-- <img src="assets/roboter.jpg" alt="Roboter" class="w-full h-full object-cover cursor-pointer" onclick="openLightbox(this.src, 'Unser Wettbewerbsroboter')" /> -->
+                        <span class="font-mono-tech text-xs text-sky-400 mb-1">[assets/roboter.jpg]</span>
+                        <span class="text-sm font-semibold text-white">Wettbewerbsroboter</span>
+                        <span class="text-xs text-slate-400 mt-1">Antrieb, Sensorik &amp; Aufsätze</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-white">Unser Autonomes Robotersystem</h3>
+                        <p class="text-sm text-slate-400 mt-2">
+                            Dieses Bild zeigt den aktuellen Aufbau des Roboters und unser Aufsatz-Wechselsystem .
+                        </p>
+                    </div>
+                </div>
+
+                <div class="glass-panel top-highlight rounded-2xl overflow-hidden fly-in-left" style="transition-delay: 100ms;">
+                    <div class="aspect-video bg-slate-900/90 border-b border-slate-800 flex flex-col items-center justify-center p-6 text-center">
+                        <!-- <img src="assets/aufgabe.jpg" alt="Aufgabe auf dem Spielfeld" class="w-full h-full object-cover cursor-pointer" onclick="openLightbox(this.src, 'Spielfeld-Aufgabe')" /> -->
+                        <span class="font-mono-tech text-xs text-cyan-400 mb-1">[assets/aufgabe.jpg]</span>
+                        <span class="text-sm font-semibold text-white">Aufgabe auf dem Spielfeld</span>
+                        <span class="text-xs text-slate-400 mt-1">Mission &amp; Mechanismus im Einsatz</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-white">Missionen &amp; Lösungen</h3>
+                        <p class="text-sm text-slate-400 mt-2">
+                            Hier sehen Sie wie der Roboter autonom eine Aufgabe löst.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="glass-panel top-highlight rounded-2xl overflow-hidden fly-in-left" style="transition-delay: 200ms;">
+                    <div class="aspect-video bg-slate-900/90 border-b border-slate-800 flex flex-col items-center justify-center p-6 text-center">
+                        <!--"Forschungsprototyp" class="w-full h-full object-cover cursor-pointer" onclick="openLightbox(this.src, 'Prototyp Forschungsauftrag')" /> -->
+                        <span class="text-sm font-semibold text-white">Forschungsprototyp (wurde noch nicht veröffentlicht)</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-white">Forschungsprojekt</h3>
+                        <p class="text-sm text-slate-400 mt-2">
+                            Mehr dazu nach der veröffentlichung unseres Projektes...
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="disziplinen" class="py-24 border-t border-slate-800/70 bg-[#080c16]">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="mb-14 fly-in-left">
+                <span class="font-mono-tech text-xs text-sky-400 uppercase tracking-widest">// 03. DIE VIER SÄULEN DER FLL AUSFÜHRLICH</span>
+                <h2 class="text-3xl md:text-5xl font-bold text-white mt-3">
+                    Alle vier Wettbewerbsbereiche im Überblick
+                </h2>
+                <p class="text-slate-400 mt-4 max-w-2xl text-lg">
+                    In der FIRST LEGO League wird nicht nur geschaut, wie viele Punkte der Roboter holt – alle vier Bereiche zählen gleichwertig.
+                </p>
+            </div>
+
+            <div class="space-y-10 pb-20">
+                <div class="stack-card top-24 fly-in-left" data-stack-index="0">
+                    <div class="glass-panel top-highlight rounded-3xl p-8 md:p-10 border-l-4 border-l-sky-400">
+                        <div class="font-mono-tech text-xs text-sky-400 mb-2">01 / 04 • ROBOT-GAME</div>
+                        <h3 class="text-2xl md:text-3xl font-bold text-white">Autonomes Lösen von Missionen in 2,5 Minuten</h3>
+                        <p class="text-slate-300 mt-4 leading-relaxed">
+                            Beim Robot-Game treten wir an mehreren Runden à 150 Sekunden am offiziellen Spieltisch an. Unser Roboter fährt vollautomatisch – ohne Fernsteuerung –, nutzt Sensoren zur Orientierung und löst mechanische Aufgaben auf dem Spielfeld. Entscheidend sind Wiederholgenauigkeit, schnelles Aufsatzwechsel in der Home-Zone und eine durchdachte Reihenfolge der Runs, damit auch bei kleinen Abweichungen stabile Punkte erzielt werden.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="stack-card top-28 fly-in-left" data-stack-index="1">
+                    <div class="glass-panel top-highlight rounded-3xl p-8 md:p-10 border-l-4 border-l-cyan-400 bg-[#0b1120]/95">
+                        <div class="font-mono-tech text-xs text-cyan-400 mb-2">02 / 04 • ROBOT-DESIGN</div>
+                        <h3 class="text-2xl md:text-3xl font-bold text-white">Konstruktion, Mechanik &amp; Programmierarchitektur</h3>
+                        <p class="text-slate-300 mt-4 leading-relaxed">
+                            Im Robot-Design präsentieren wir einer Fachjury, wie und warum unser Roboter so gebaut und programmiert ist, wie er es ist. Dazu gehören ein stabiles Grundgerüst, passende Übersetzungen und Greif- bzw. Schiebe-Mechanismen sowie ein sauber strukturierter Code mit Sensorauswertung und Fehlerbehandlung. Wir testen systematisch, dokumentieren Verbesserungen und können jede Designentscheidung fachlich begründen.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="stack-card top-32 fly-in-left" data-stack-index="2">
+                    <div class="glass-panel top-highlight rounded-3xl p-8 md:p-10 border-l-4 border-l-indigo-400 bg-[#0d1426]/95">
+                        <div class="font-mono-tech text-xs text-indigo-400 mb-2">03 / 04 • FORSCHUNGSAUFTRAG</div>
+                        <h3 class="text-2xl md:text-3xl font-bold text-white">Reale Probleme analysieren &amp; Lösungen entwickeln</h3>
+                        <p class="text-slate-300 mt-4 leading-relaxed">
+                            Jede Saison steht unter einem Oberthema. Wir wählen ein konkretes Problem aus diesem Bereich, recherchieren Hintergründe, sprechen mit Fachleuten oder Betroffenen und entwerfen eine eigene, innovative Lösung. Unseren Prototypen – unter anderem mit Sensoren und selbst gefertigten Bauteilen – testen wir im Team, verfeinern sie anhand von Rückmeldungen und stellen sie kreativ vor der Jury vor.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="stack-card top-36 fly-in-left" data-stack-index="3">
+                    <div class="glass-panel top-highlight rounded-3xl p-8 md:p-10 border-l-4 border-l-emerald-400 bg-[#0f172a]/98">
+                        <div class="font-mono-tech text-xs text-emerald-400 mb-2">04 / 04 • GRUNDWERTE</div>
+                        <h3 class="text-2xl md:text-3xl font-bold text-white">Teamarbeit und Respekt</h3>
+                        <p class="text-slate-300 mt-4 leading-relaxed">
+                            Die Grundwerte ziehen sich durch den gesamten Wettbewerb und unseren Trainingsalltag: Wir hören einander zu, verteilen Aufgaben nach Stärken, bleiben auch unter Zeitdruck fair und hilfsbereit und begegnen anderen Teams auf Augenhöhe. Gerade wenn beim Testen etwas nicht sofort klappt, halten wir zusammen und lernen aus Fehlern statt sie zu verstecken.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sponsoren" class="py-24 border-t border-slate-800/70">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="mb-10 fly-in-left">
+                <span class="font-mono-tech text-xs text-sky-400 uppercase tracking-widest">// 04. SPONSOREN</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-white mt-3">Unsere Unterstützer</h2>
+            </div>
+
+            <div class="glass-panel top-highlight rounded-2xl divide-y divide-slate-800/80 mb-8 fly-in-left">
+                <div class="p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Sparkasse Schweinfurt-Haßberge</h3>
+                        <p class="text-sm text-slate-400 mt-1">
+                            Förderung von Sensoren und technischem Material für unseren Forschungsauftrag.
+                        </p>
+                    </div>
+                    <span class="self-start sm:self-center shrink-0 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 font-mono-tech text-xs text-sky-400">
+                        Technik-Förderer
+                    </span>
+                </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 fly-in-left">
+                <div>
+                    <h3 class="font-display font-bold text-white text-xl">Unser Team unterstützen?</h3>
+                    <p class="text-sm text-slate-400 mt-1">
+                        Spendenbescheinigungen sind über den <em>Verein der Freunde des Friedrich-Rückert-Gymnasiums Ebern e.V.</em> möglich.
+                    </p>
+                </div>
+                <a href="mailto:flyingroboticguardians@gmail.com?subject=Sponsoring-Anfrage%20Flying%20Robotic%20Guardians" class="shrink-0 px-6 py-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition">
+                    Jetzt Sponsoring anfragen →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontakt" class="py-20 border-t border-slate-800/70 bg-[#080c16]">
+        <div class="max-w-4xl mx-auto px-6 text-center fly-in-left">
+            <span class="font-mono-tech text-xs text-sky-400 uppercase tracking-widest">// 05. KONTAKT</span>
+            <h2 class="text-3xl md:text-5xl font-bold text-white mt-3">Kontakt zum Team</h2>
+            <p class="text-slate-400 mt-4">
+                Friedrich-Rückert-Gymnasium • Gymnasiumstraße 4 • 96106 Ebern
+            </p>
+            <div class="mt-8">
+                <a href="mailto:flyingroboticguardians@gmail.com" class="inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-base transition">
+                    <span>flyingroboticguardians@gmail.com</span>
+                    <span>↗</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team-Login ganz unten -->
+    <section id="team-login" class="py-20 border-t border-slate-800/70">
+        <div class="max-w-xl mx-auto px-6 fly-in-left">
+            <div class="glass-panel top-highlight rounded-2xl p-7">
+                <span class="font-mono-tech text-xs text-sky-400 uppercase tracking-widest">// INTERN</span>
+                <h2 class="text-2xl font-bold text-white mt-1">Team-Login</h2>
+                <p class="text-xs text-slate-400 mt-1 mb-5">
+                    Nach dem Login öffnet sich die interne Team-Seite in einem neuen Tab.
+                </p>
+                <form id="login-form" class="flex flex-col sm:flex-row gap-3">
+                    <input
+                        id="pw-input"
+                        type="password"
+                        required
+                        placeholder="Passwort eingeben..."
+                        class="flex-1 px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400"
+                    />
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition">
+                        Einloggen
+                    </button>
+                </form>
+                <p id="pw-error" class="text-xs text-rose-400 mt-3 hidden">Falsches Passwort.</p>
+                <p id="login-hint" class="text-xs text-amber-300 mt-3 hidden">
+                    Login erfolgreich – falls sich kein Tab geöffnet hat, bitte Pop-ups für diese Seite erlauben oder <a href="team-dateien.html" target="_blank" rel="noopener" class="underline">team-dateien.html</a> direkt öffnen.
+                </p>
+                <p class="font-mono-tech text-[11px] text-slate-500 mt-4">
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div id="lightbox" class="fixed inset-0 z-[70] bg-black/90 backdrop-blur-md hidden items-center justify-center p-6" onclick="closeLightbox()">
+        <div class="max-w-4xl w-full" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="" class="w-full max-h-[75vh] object-contain rounded-xl border border-slate-700" />
+            <div class="flex justify-between items-center mt-4 text-sm">
+                <span id="lightbox-caption" class="text-slate-300"></span>
+                <button onclick="closeLightbox()" class="px-4 py-1.5 rounded-lg bg-slate-800 text-white hover:bg-slate-700">Schließen</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="py-8 border-t border-slate-800/70 text-center text-xs text-slate-500">
+        © 2026 Flying Robotic Guardians • Gymnasiumstraße 4, 96106 Ebern
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            document.getElementById('scroll-progress').style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+
+            const cards = document.querySelectorAll('.stack-card');
+            cards.forEach((card, index) => {
+                const rect = card.getBoundingClientRect();
+                const stickyTop = 96 + (index * 16);
+                if (rect.top <= stickyTop + 5 && index < cards.length - 1) {
+                    const nextCard = cards[index + 1];
+                    const distance = nextCard.getBoundingClientRect().top - stickyTop;
+                    if (distance < 320 && distance > 0) {
+                        const scale = 1 - ((320 - distance) / 320) * 0.04;
+                        card.style.transform = `scale(${scale})`;
+                    }
+                } else {
+                    card.style.transform = 'scale(1)';
+                }
+            });
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('is-visible');
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.fly-in-left').forEach(el => observer.observe(el));
+
+        function openLightbox(src, caption) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = caption;
+            const lb = document.getElementById('lightbox');
+            lb.classList.remove('hidden');
+            lb.classList.add('flex');
+        }
+        function closeLightbox() {
+            const lb = document.getElementById('lightbox');
+            lb.classList.add('hidden');
+            lb.classList.remove('flex');
+        }
+
+        const TEAM_SALT = "RkhHVWFyZGlhbnNTYWx0MTI=";
+        const TEAM_IV = "RlJHVGVhbUlWMjAyNg==";
+        let checkCipherB64 = null;
+
+        async function deriveKey(password, saltB64) {
+            const salt = Uint8Array.from(atob(saltB64), c => c.charCodeAt(0));
+            const baseKey = await crypto.subtle.importKey(
+                "raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]
+            );
+            return crypto.subtle.deriveKey(
+                { name: "PBKDF2", salt, iterations: 150000, hash: "SHA-256" },
+                baseKey,
+                { name: "AES-GCM", length: 256 },
+                false,
+                ["encrypt", "decrypt"]
+            );
+        }
+
+        (async () => {
+            const key = await deriveKey("FRG2026", TEAM_SALT);
+            const iv = Uint8Array.from(atob(TEAM_IV), c => c.charCodeAt(0));
+            const encBuf = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode("OK_FRG_TEAM"));
+            checkCipherB64 = btoa(String.fromCharCode(...new Uint8Array(encBuf)));
+        })();
+
+        async function isPasswordValid(pw) {
+            if (!checkCipherB64) return false;
+            try {
+                const key = await deriveKey(pw, TEAM_SALT);
+                const iv = Uint8Array.from(atob(TEAM_IV), c => c.charCodeAt(0));
+                const cipher = Uint8Array.from(atob(checkCipherB64), c => c.charCodeAt(0));
+                const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, cipher);
+                return new TextDecoder().decode(plain) === "OK_FRG_TEAM";
+            } catch {
+                return false;
+            }
+        }
+
+        document.getElementById("login-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const pw = document.getElementById("pw-input").value;
+            const err = document.getElementById("pw-error");
+            const hint = document.getElementById("login-hint");
+            if (await isPasswordValid(pw)) {
+                err.classList.add("hidden");
+                document.getElementById("pw-input").value = "";
+                sessionStorage.setItem("frg_team_auth", "1");
+                const win = window.open("team-dateien.html", "_blank", "noopener");
+                if (!win) {
+                    hint.classList.remove("hidden");
+                }
+            } else {
+                hint.classList.add("hidden");
+                err.classList.remove("hidden");
+            }
+        });
+    </script>
+</body>
+</html>
